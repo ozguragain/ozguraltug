@@ -25,6 +25,5 @@ export function cn(...inputs: ClassValue[]): string {
     }
   }
 
-  // twMerge handles conflicting Tailwind prefixes (e.g. p-4 vs p-6, rounded-sm vs rounded-lg)
-  return twMerge(classes.join(" ").replace(/\s+/g, " ").trim());
+  return twMerge(classes.join(" "));
 }
