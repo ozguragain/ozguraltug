@@ -23,9 +23,8 @@ export function SiteHeader() {
         <Image
           src={logo}
           alt=""
-          width={24}
-          height={24}
-          priority
+          width={20}
+          height={20}
           className="h-6 w-6 rounded-[5px]"
         />
       </Link>

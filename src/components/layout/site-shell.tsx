@@ -18,13 +18,13 @@ export function SiteShell({ children }: SiteShellProps) {
         <main
           id="main-content"
           tabIndex={-1}
-          className="flex flex-1 flex-col focus:outline-none"
+          className="flex flex-1 flex-col pb-12 focus:outline-none"
         >
           {children}
         </main>
-        <footer className="flex w-full items-center justify-end px-[var(--space-shell)] py-[var(--space-shell-y)]">
+        <div className="pointer-events-none fixed bottom-[max(var(--space-shell-y),env(safe-area-inset-bottom))] right-[var(--space-shell)] z-20">
           <LocalClock />
-        </footer>
+        </div>
       </div>
     </>
   );
