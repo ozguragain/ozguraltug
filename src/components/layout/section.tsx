@@ -4,7 +4,6 @@ import { cn } from "@/lib/utils";
 
 type SectionProps = {
   children: ReactNode;
-  withDivider?: boolean;
   inset?: "sm" | "md" | "lg";
 } & ComponentPropsWithoutRef<"section">;
 
@@ -18,16 +17,11 @@ export function Section({
   children,
   className,
   inset = "md",
-  withDivider = false,
   ...props
 }: SectionProps) {
   return (
     <section
-      className={cn(
-        insetClasses[inset],
-        withDivider && "border-t border-border/40",
-        className
-      )}
+      className={cn(insetClasses[inset], className)}
       {...props}
     >
       {children}

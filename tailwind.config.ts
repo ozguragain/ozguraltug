@@ -25,13 +25,7 @@ const config: Config = {
       },
       fontFamily: {
         mono: ["var(--font-mono)", "Cascadia Mono", "Consolas", "Segoe UI Mono", "monospace"],
-        sans: [
-          "var(--font-sans)",
-          "Gabarito",
-          "ui-sans-serif",
-          "system-ui",
-          "sans-serif"
-        ]
+        sans: ["var(--font-sans)"]
       },
       spacing: {
         shell: "var(--space-shell)"
@@ -47,15 +41,6 @@ const config: Config = {
         base: "180ms",
         medium: "240ms",
         slow: "360ms"
-      },
-      keyframes: {
-        "rise-in": {
-          from: { opacity: "0", transform: "translate3d(0, 10px, 0)" },
-          to: { opacity: "1", transform: "translate3d(0, 0, 0)" }
-        }
-      },
-      animation: {
-        "rise-in": "rise-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both"
       }
     }
   },

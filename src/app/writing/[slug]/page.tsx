@@ -48,7 +48,7 @@ export default async function PostPage({ params }: PageProps) {
             <div className="flex items-center gap-2">
               <Link
                 href="/writing"
-                className="inline-flex min-h-11 items-center text-[0.82rem] font-medium text-text-muted transition-colors duration-fast ease-out hover:text-text"
+                className="inline-flex min-h-11 items-center text-sm font-medium text-text-muted transition-colors duration-fast ease-out hover:text-text"
               >
                 ← All writing
               </Link>
@@ -56,15 +56,13 @@ export default async function PostPage({ params }: PageProps) {
 
             <h1 className="type-display">{frontmatter.title}</h1>
 
-            <div className="flex items-center gap-3 font-mono text-[0.82rem] tabular-nums text-text-muted">
+            <div className="flex items-center gap-3 font-mono text-sm tabular-nums text-text-muted">
               <time dateTime={frontmatter.date}>{formatDate(frontmatter.date)}</time>
             </div>
           </div>
 
-            <div className="border-t border-border/10 pt-8">
-              <article className="prose-content" dangerouslySetInnerHTML={{ __html: html }} />
-            </div>
-          </div>
+          <article className="prose-content" dangerouslySetInnerHTML={{ __html: html }} />
+        </div>
       </Container>
     </Section>
   );

@@ -11,17 +11,17 @@ export const metadata: Metadata = {
 
 const projects = [
   {
+    title: "yuna",
+    description:
+      "A model-agnostic Text-to-SQL Slack agent with a Go orchestrator and Python AI engine. Built around read-only PostgreSQL execution, PII redaction, human-in-the-loop approvals, and adaptive schema retrieval.",
+    href: "https://github.com/ozguragain/yuna",
+    external: true,
+  },
+  {
     title: "mdp",
     description:
       "A minimal, fast, and extensible Markdown parser written in Go.",
     href: "https://github.com/ozguragain/mdp",
-    external: true,
-  },
-  {
-    title: "personal-site",
-    description:
-      "This website — a terminal-inspired personal site built with Next.js, markdown, and Tailwind.",
-    href: "https://github.com/ozguragain/ozguraltug",
     external: true,
   },
 ];
@@ -33,22 +33,22 @@ export default function ProjectsPage() {
         <div className="space-y-8">
           <header className="space-y-4">
             <h1 className="type-display">Projects</h1>
-            <p className="text-[0.92rem] text-text-muted sm:text-[0.96rem]">
+            <p className="text-base text-text-muted">
               Selected things I&apos;ve built.
             </p>
           </header>
 
-          <div className="divider pt-8">
+          <div>
             {projects.length === 0 ? (
-              <p className="text-[0.88rem] text-text-muted">
-                nothing here yet — check back soon.
+              <p className="text-sm text-text-muted">
+                Nothing here yet. Check back soon.
               </p>
             ) : (
               <ul className="space-y-6">
                 {projects.map((project) => (
                   <li key={project.title}>
                     <div className="flex items-baseline gap-3">
-                      <h2 className="text-[1rem] font-semibold tracking-[-0.01em] text-text">
+                      <h2 className="text-base font-semibold text-text">
                         {project.title}
                       </h2>
                       <span
@@ -59,13 +59,13 @@ export default function ProjectsPage() {
                         href={project.href}
                         target="_blank"
                         rel="noreferrer noopener"
-                        aria-label={`${project.title} — open on GitHub (opens in new tab)`}
-                        className="inline-flex min-h-11 min-w-11 items-center justify-center text-[0.875rem] text-text-muted transition-colors duration-fast ease-out hover:text-text"
+                        aria-label={`${project.title} on GitHub (opens in new tab)`}
+                        className="inline-flex min-h-11 min-w-11 items-center justify-center text-sm text-text-muted transition-colors duration-fast ease-out hover:text-text"
                       >
-                        ↗<span className="sr-only"> (opens in new tab)</span>
+                        ↗
                       </Link>
                     </div>
-                    <p className="mt-2 max-w-3xl text-[0.94rem] leading-7 text-text-soft sm:text-[0.98rem]">
+                    <p className="mt-2 max-w-3xl text-base leading-relaxed text-text-soft">
                       {project.description}
                     </p>
                   </li>
@@ -74,8 +74,8 @@ export default function ProjectsPage() {
             )}
           </div>
 
-          <div className="divider pt-6">
-            <p className="text-[0.82rem] text-text-muted">
+          <div>
+            <p className="text-sm text-text-muted">
               more on{" "}
               <Link
                 href="https://github.com/ozguragain"
@@ -84,7 +84,7 @@ export default function ProjectsPage() {
                 aria-label="GitHub profile (opens in new tab)"
                 className="text-text transition-colors duration-fast ease-out hover:text-text-muted"
               >
-                GitHub<span className="sr-only"> (opens in new tab)</span>
+                GitHub
               </Link>
             </p>
           </div>

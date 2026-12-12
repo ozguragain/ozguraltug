@@ -41,7 +41,10 @@ export function ThemeToggle() {
 
   const handleToggle = () => {
     const updatedTheme = nextTheme;
-    document.documentElement.dataset.theme = updatedTheme;
+    const root = document.documentElement;
+    root.classList.add("theme-transition");
+    window.setTimeout(() => root.classList.remove("theme-transition"), 260);
+    root.dataset.theme = updatedTheme;
     document.documentElement.style.colorScheme = updatedTheme;
     window.localStorage.setItem(THEME_STORAGE_KEY, updatedTheme);
     window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
@@ -52,9 +55,10 @@ export function ThemeToggle() {
       type="button"
       onClick={handleToggle}
       aria-label={`Switch to ${nextTheme} theme`}
-      className="pressable relative inline-flex h-11 w-11 items-center justify-center rounded-full text-text transition-[color,transform] duration-fast ease-out hover:text-text-muted active:scale-[0.97] active:duration-instant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="relative inline-flex h-11 w-11 items-center justify-center rounded-full text-text transition-[color,transform] duration-fast ease-out hover:text-text-muted active:scale-[0.97] active:duration-instant"
     >
       <span
+        data-theme-icon
         className="absolute inset-0 flex items-center justify-center"
         style={{
           opacity: theme === THEMES.dark ? 1 : 0,
@@ -66,6 +70,7 @@ export function ThemeToggle() {
         <SunIcon />
       </span>
       <span
+        data-theme-icon
         className="absolute inset-0 flex items-center justify-center"
         style={{
           opacity: theme === THEMES.light ? 1 : 0,
