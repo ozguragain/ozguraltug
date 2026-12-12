@@ -1,8 +1,10 @@
 # OS files
 .DS_Store
+Thumbs.db
 
 # Dependencies
 node_modules/
+.pnpm-store/
 
 # Build outputs
 .next/
@@ -10,6 +12,7 @@ out/
 dist/
 build/
 .turbo/
+.cache/
 
 # TypeScript
 *.tsbuildinfo
@@ -18,9 +21,14 @@ next-env.d.ts
 # Coverage
 coverage/
 
-# Environment variables
+# Environment variables & secrets
 .env
 .env.*
+*.pem
+
+# Design & local workspace notes
+.design/
+tmp/
 
 # Deployment and local platform files
 .vercel/
@@ -30,7 +38,6 @@ coverage/
 *.log
 npm-debug.log*
 yarn-debug.log*
-yarn-error.log*
 pnpm-debug.log*
 
 # Editor files
