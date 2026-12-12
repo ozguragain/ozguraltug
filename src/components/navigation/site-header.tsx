@@ -1,55 +1,56 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import logo from "@/app/apple-icon.png";
 import { navigationItems } from "@/content/site/navigation";
 import { cn } from "@/lib/utils";
 
-import { Container } from "../layout/container";
-import { MobileNav } from "./mobile-nav";
-import { SiteNav } from "./site-nav";
 import { ThemeToggle } from "../theme/theme-toggle";
-
-function HomeLink({ active }: { active: boolean }) {
-  return (
-    <Link
-      href="/"
-      aria-current={active ? "page" : undefined}
-      data-active={active ? "true" : undefined}
-      className={cn(
-        "inline-flex min-h-11 items-center text-base font-medium transition-[color,transform] duration-fast ease-out active:scale-[0.96] active:duration-instant",
-        active ? "text-text" : "text-text-soft hover:text-text",
-      )}
-    >
-      Home
-    </Link>
-  );
-}
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const homeActive = pathname === "/";
 
   return (
-    <header className="site-header relative z-40 w-full py-2.5 sm:py-3">
-      <Container size="prose">
-        <div className="hidden items-center justify-between gap-8 md:flex">
-          <HomeLink active={homeActive} />
-          <div className="flex items-center gap-2">
-            <SiteNav items={navigationItems} />
-            <ThemeToggle />
-          </div>
-        </div>
+    <header className="flex w-full items-center justify-between px-[var(--space-shell)] py-[var(--space-shell-y)]">
+      <Link
+        href="/"
+        aria-label="Home"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-sm transition-[opacity,transform] duration-fast ease-out hover:opacity-75 active:scale-[0.95] active:duration-instant"
+      >
+        <Image
+          src={logo}
+          alt=""
+          width={24}
+          height={24}
+          priority
+          className="h-6 w-6 rounded-[5px]"
+        />
+      </Link>
 
-        <div className="flex items-center justify-between gap-6 sm:gap-8 md:hidden">
-          <HomeLink active={homeActive} />
-          <div className="flex items-center gap-1">
-            <ThemeToggle />
-            <MobileNav items={navigationItems} />
-          </div>
-        </div>
-      </Container>
+      <nav aria-label="Primary" className="flex items-center gap-5">
+        {navigationItems.map((item) => {
+          const isActive =
+            pathname === item.href || pathname?.startsWith(`${item.href}/`);
+
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isActive ? "page" : undefined}
+              className={cn(
+                "inline-flex min-h-8 items-center text-[0.8125rem] font-normal transition-colors duration-fast ease-out hover:text-text hover:underline",
+                isActive ? "text-text underline" : "text-text-muted",
+              )}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
+        <ThemeToggle />
+      </nav>
     </header>
   );
 }

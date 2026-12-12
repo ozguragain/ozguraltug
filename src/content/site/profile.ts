@@ -1,6 +1,6 @@
 export const profile = {
   name: "Ozgur Altug",
-  role: "Computer Science Student",
+  role: "Computer Science",
   summary:
     "Building software across the web, systems, and developer tooling with a strong bias toward clarity, speed, and maintainable design.",
   detail:

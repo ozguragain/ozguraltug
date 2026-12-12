@@ -2,66 +2,52 @@
 @config "../../tailwind.config.ts";
 
 :root {
-  --color-bg: 240 8% 5%;
-  --color-bg-elevated: 0 0% 8%;
-  --color-bg-muted: 0 0% 11%;
-  --color-border: 0 0% 16%;
-  --color-text: 0 0% 91%;
-  --color-text-soft: 0 0% 70%;
-  --color-text-muted: 0 0% 58%;
-  --color-accent: 0 0% 94%;
-  --color-accent-strong: 0 0% 100%;
-  --color-ring: 0 0% 94%;
-  --color-text-prose: 218 12% 84%;
-  --color-link: 218 22% 72%;
+  --color-bg: 0 0% 100%;
+  --color-bg-elevated: 0 0% 97%;
+  --color-bg-muted: 0 0% 94%;
+  --color-border: 0 0% 88%;
+  --color-text: 0 0% 0%;
+  --color-text-soft: 0 0% 28%;
+  --color-text-muted: 0 0% 40%;
+  --color-accent: 0 0% 0%;
+  --color-accent-strong: 0 0% 0%;
+  --color-ring: 0 0% 0%;
+  --color-text-prose: 0 0% 14%;
+  --color-link: 0 0% 0%;
 
   --font-sans: var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
 
-  --radius-sm: 0.125rem; /* 2px */
-  --radius-md: 0.375rem; /* 6px */
-  --radius-lg: 0.5rem; /* 8px */
+  --radius-sm: 0.125rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
 
-  --space-shell: 1.75rem;
-
-  --max-width-shell: 84rem;
-  --max-width-content: 62rem;
-  --max-width-frame: 50rem;
-  --max-width-prose: 42rem;
+  --space-shell: clamp(1.25rem, 4vw, 3rem);
+  --space-shell-y: clamp(1.25rem, 3vw, 2.25rem);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-strong: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in: cubic-bezier(0.4, 0, 1, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
   --duration-instant: 100ms;
   --duration-fast: 140ms;
   --duration-base: 180ms;
   --duration-medium: 240ms;
-  --duration-slow: 360ms;
-  --duration-stagger: 70ms;
   --ring-width: 2px;
   --ring-offset: 2px;
 }
 
-[data-theme="light"] {
-  --color-bg: 0 0% 100%;
-  --color-bg-elevated: 0 0% 98%;
-  --color-bg-muted: 0 0% 96%;
-  --color-border: 0 0% 86%;
-  --color-text: 0 0% 0%;
-  --color-text-soft: 0 0% 24%;
-  --color-text-muted: 0 0% 38%;
-  --color-accent: 0 0% 0%;
-  --color-accent-strong: 0 0% 0%;
-  --color-ring: 0 0% 0%;
-  --color-text-prose: 0 0% 12%;
-  --color-link: 0 0% 0%;
-}
-
-@media (max-width: 640px) {
-  :root {
-    --space-shell: 1.25rem;
-  }
+[data-theme="dark"] {
+  --color-bg: 0 0% 0%;
+  --color-bg-elevated: 0 0% 6%;
+  --color-bg-muted: 0 0% 10%;
+  --color-border: 0 0% 16%;
+  --color-text: 0 0% 100%;
+  --color-text-soft: 0 0% 72%;
+  --color-text-muted: 0 0% 56%;
+  --color-accent: 0 0% 100%;
+  --color-accent-strong: 0 0% 100%;
+  --color-ring: 0 0% 100%;
+  --color-text-prose: 0 0% 84%;
+  --color-link: 0 0% 100%;
 }
 
 @layer base {
@@ -70,17 +56,18 @@
   }
 
   html {
-    color-scheme: dark;
+    color-scheme: light;
     @apply scroll-smooth bg-bg text-text;
   }
 
-  html[data-theme="light"] {
-    color-scheme: light;
+  html[data-theme="dark"] {
+    color-scheme: dark;
   }
 
   body {
-    @apply min-h-screen bg-bg text-text antialiased text-[1rem] leading-[1.65];
+    @apply min-h-svh bg-bg text-text antialiased text-[0.875rem] leading-[1.6];
     font-family: var(--font-sans);
+    font-weight: 400;
     font-feature-settings:
       "liga" 1,
       "calt" 1;
@@ -92,16 +79,12 @@
   }
 
   ::selection {
-    background: hsl(var(--color-accent) / 0.14);
-    color: hsl(var(--color-text));
-  }
-
-  [data-theme="light"] ::selection {
-    background: hsl(var(--color-accent) / 0.10);
+    background: hsl(var(--color-accent));
+    color: hsl(var(--color-bg));
   }
 
   a {
-    @apply underline-offset-0;
+    @apply underline-offset-[3px];
   }
 
   button,
@@ -127,82 +110,64 @@
 @layer components {
   .type-display {
     overflow-wrap: anywhere;
-    @apply text-[2.1rem] font-semibold tracking-[-0.02em] text-text sm:text-[2.5rem] lg:text-[3rem];
+    @apply text-[1rem] font-medium tracking-[-0.015em] text-text;
+  }
+
+  .type-article {
+    overflow-wrap: anywhere;
+    @apply text-[1.25rem] font-medium tracking-[-0.02em] leading-[1.3] text-text sm:text-[1.375rem];
   }
 
   .type-section {
-    @apply text-[1.28rem] font-semibold tracking-[-0.02em] sm:text-[1.5rem];
+    @apply text-[0.8125rem] font-medium text-text-muted;
   }
 
   .enter-rise {
     animation: rise-in var(--duration-medium) var(--ease-out-strong) both;
   }
 
-  .mobile-nav-stagger[data-open="true"] li {
-    opacity: 0;
-    transform: translate3d(0, 10px, 0);
-    animation: rise-in var(--duration-medium) var(--ease-out-strong) forwards;
-  }
-  .mobile-nav-stagger[data-open="true"] li:nth-child(1) {
-    animation-delay: 0ms;
-  }
-  .mobile-nav-stagger[data-open="true"] li:nth-child(2) {
-    animation-delay: var(--duration-stagger);
-  }
-  .mobile-nav-stagger[data-open="true"] li:nth-child(3) {
-    animation-delay: calc(var(--duration-stagger) * 2);
-  }
-  .mobile-nav-stagger[data-open="true"] li:nth-child(4) {
-    animation-delay: calc(var(--duration-stagger) * 3);
-  }
-
-  .pressable:active {
-    transform: scale(0.99);
-    transition-duration: var(--duration-instant);
-  }
-
   .prose-content {
     overflow-wrap: break-word;
     font-family: var(--font-sans);
-    @apply text-[1.0625rem] font-normal leading-[1.75];
+    @apply text-[0.9375rem] font-normal leading-[1.7];
     color: hsl(var(--color-text-prose));
   }
 
   .prose-content p {
-    @apply mb-6;
+    @apply mb-5;
   }
 
   .prose-content h1,
   .prose-content h2,
   .prose-content h3 {
-    @apply font-semibold tracking-[-0.025em] text-text;
+    @apply mt-8 mb-3 font-medium tracking-[-0.015em] text-text;
     font-family: var(--font-sans);
   }
 
   .prose-content h1 {
-    @apply text-[1.6rem] sm:text-[1.8rem] mt-12 mb-4;
+    @apply text-[1.125rem];
   }
 
   .prose-content h2 {
-    @apply mb-4 mt-12 text-[1.4rem] sm:text-[1.5rem];
+    @apply text-[1rem];
   }
 
   .prose-content h3 {
-    @apply mb-3 mt-8 text-[1.15rem];
+    @apply text-[0.9375rem];
   }
 
   .prose-content pre {
-    @apply my-6 overflow-x-auto rounded-lg border border-border/40 bg-bg-elevated p-5 font-mono text-sm leading-relaxed;
+    @apply my-5 overflow-x-auto rounded-md border border-border/60 bg-bg-elevated p-4 font-mono text-[0.8125rem] leading-relaxed;
     max-width: 100%;
   }
 
   .prose-content code:not(pre code) {
-    @apply rounded-sm border border-border/40 bg-bg-muted px-1.5 py-0.5 font-mono text-[0.9em];
+    @apply rounded-sm border border-border/60 bg-bg-muted px-1 py-0.5 font-mono text-[0.85em];
   }
 
   .prose-content ul,
   .prose-content ol {
-    @apply mb-6 space-y-2 pl-6;
+    @apply mb-5 space-y-1.5 pl-5;
   }
 
   .prose-content ul {
@@ -214,7 +179,7 @@
   }
 
   .prose-content li {
-    @apply leading-[1.7];
+    @apply leading-[1.65];
   }
 
   .prose-content li::marker {
@@ -222,8 +187,8 @@
   }
 
   .prose-content blockquote {
-    @apply my-6 border-l-[3px] pl-5 not-italic;
-    border-left-color: hsl(var(--color-border) / 0.4);
+    @apply my-5 border-l-2 pl-4 not-italic;
+    border-left-color: hsl(var(--color-border));
     color: hsl(var(--color-text-prose));
   }
 
@@ -238,13 +203,12 @@
   }
 
   .prose-content hr {
-    @apply my-10 border-t border-border/40;
+    @apply my-8 border-t border-border/60;
   }
 
   .prose-content strong {
-    @apply font-semibold text-text;
+    @apply font-medium text-text;
   }
-
 }
 
 @supports (overflow: clip) {
@@ -256,25 +220,11 @@
   }
 }
 
-/* Masthead: no bar, just a hairline. */
-@layer components {
-  .site-header {
-    background: transparent;
-    border-bottom: 1px solid hsl(var(--color-border) / 0.4);
-  }
-}
-
 @supports (text-wrap: balance) {
   @layer components {
-    .type-display {
-      overflow-wrap: normal;
-      text-wrap: balance;
-    }
-
-    .type-section {
-      text-wrap: balance;
-    }
-
+    .type-display,
+    .type-article,
+    .type-section,
     .prose-content h1,
     .prose-content h2,
     .prose-content h3 {
@@ -302,7 +252,7 @@
 @keyframes rise-in {
   from {
     opacity: 0;
-    transform: translate3d(0, 10px, 0);
+    transform: translate3d(0, 6px, 0);
   }
 
   to {
@@ -316,8 +266,7 @@
     scroll-behavior: auto;
   }
 
-  .enter-rise,
-  .mobile-nav-stagger li {
+  .enter-rise {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
@@ -330,9 +279,5 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-
-  *:focus-visible {
-    transition-duration: var(--duration-fast) !important;
   }
 }

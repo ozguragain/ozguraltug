@@ -55,7 +55,7 @@ export function ThemeToggle() {
       type="button"
       onClick={handleToggle}
       aria-label={`Switch to ${nextTheme} theme`}
-      className="relative inline-flex h-11 w-11 items-center justify-center rounded-full text-text transition-[color,transform] duration-fast ease-out hover:text-text-muted active:scale-[0.97] active:duration-instant"
+      className="relative inline-flex h-8 w-8 items-center justify-center rounded-full text-text-muted transition-[color,transform] duration-fast ease-out hover:text-text active:scale-[0.95] active:duration-instant"
     >
       <span
         data-theme-icon
@@ -90,7 +90,7 @@ function SunIcon() {
     <svg
       aria-hidden="true"
       viewBox="0 0 24 24"
-      className="h-4 w-4"
+      className="h-3.5 w-3.5"
       fill="none"
       stroke="currentColor"
       strokeLinecap="round"
@@ -115,7 +115,7 @@ function MoonIcon() {
     <svg
       aria-hidden="true"
       viewBox="0 0 24 24"
-      className="h-4 w-4"
+      className="h-3.5 w-3.5"
       fill="none"
       stroke="currentColor"
       strokeLinecap="round"

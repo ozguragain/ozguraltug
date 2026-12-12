@@ -7,12 +7,12 @@ export const THEMES = {
 
 export type Theme = (typeof THEMES)[keyof typeof THEMES];
 
-export const DEFAULT_THEME: Theme = THEMES.dark;
+export const DEFAULT_THEME: Theme = THEMES.light;
 
 export const themeScript = `
 (() => {
   const storageKey = "${THEME_STORAGE_KEY}";
-  const fallback = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "${DEFAULT_THEME}";
+  const fallback = "${DEFAULT_THEME}";
 
   try {
     const stored = window.localStorage.getItem(storageKey);

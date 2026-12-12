@@ -6,24 +6,21 @@ type ExperienceListProps = {
 
 export function ExperienceList({ items }: ExperienceListProps) {
   return (
-    <div className="space-y-8">
+    <div className="space-y-5">
       {items.map((item) => (
-        <article key={`${item.organization}-${item.period}-${item.role}`} className="space-y-2">
-          <div className="flex items-baseline gap-3">
-            <h3 className="shrink-0 text-sm font-semibold text-text">
+        <article
+          key={`${item.organization}-${item.period}-${item.role}`}
+          className="space-y-1"
+        >
+          <div className="flex items-baseline justify-between gap-4">
+            <h3 className="text-[0.875rem] font-medium text-text">
               {item.organization}
             </h3>
-            <span
-              aria-hidden="true"
-              className="flex-1 border-t border-dashed border-border/15 self-center"
-            />
-            <p className="shrink-0 text-sm text-text-muted">
+            <p className="shrink-0 text-[0.75rem] tabular-nums text-text-muted">
               {item.period}
             </p>
           </div>
-          <p className="max-w-3xl text-base leading-relaxed text-text-soft">
-            {item.role}
-          </p>
+          <p className="text-[0.875rem] text-text-soft">{item.role}</p>
         </article>
       ))}
     </div>

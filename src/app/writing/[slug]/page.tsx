@@ -1,27 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+
+import { formatDate } from "@/lib/format";
 import { renderPost } from "@/lib/render";
 import { getAllSlugs, getPostBySlug } from "@/lib/writing";
-import { Section } from "@/components/layout/section";
-import { Container } from "@/components/layout/container";
-import { formatDate } from "@/lib/format";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export function generateStaticParams() {
-  return getAllSlugs().map((slug) => ({ slug }));
+export async function generateStaticParams() {
+  const slugs = getAllSlugs();
+  return slugs.map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const post = getPostBySlug(slug);
-
-  if (!post) {
-    return { title: "Post Not Found" };
-  }
+  if (!post) return {};
 
   return {
     title: post.frontmatter.title,
@@ -41,29 +40,29 @@ export default async function PostPage({ params }: PageProps) {
   const html = await renderPost(markdown);
 
   return (
-    <Section inset="lg">
-      <Container size="prose">
-        <div className="space-y-8">
-          <div className="space-y-4">
-            <div className="flex items-center gap-2">
-              <Link
-                href="/writing"
-                className="inline-flex min-h-11 items-center text-sm font-medium text-text-muted transition-colors duration-fast ease-out hover:text-text"
-              >
-                ← All writing
-              </Link>
-            </div>
+    <div className="mx-auto w-full max-w-[38rem] space-y-8 px-[var(--space-shell)] py-10 sm:py-16">
+      <header className="space-y-3">
+        <Link
+          href="/writing"
+          className="inline-flex min-h-8 items-center text-[0.8125rem] text-text-muted transition-colors duration-fast ease-out hover:text-text hover:underline"
+        >
+          ← Writing
+        </Link>
 
-            <h1 className="type-display">{frontmatter.title}</h1>
+        <h1 className="type-article">{frontmatter.title}</h1>
 
-            <div className="flex items-center gap-3 font-mono text-sm tabular-nums text-text-muted">
-              <time dateTime={frontmatter.date}>{formatDate(frontmatter.date)}</time>
-            </div>
-          </div>
+        <time
+          dateTime={frontmatter.date}
+          className="block text-[0.75rem] tabular-nums text-text-muted"
+        >
+          {formatDate(frontmatter.date)}
+        </time>
+      </header>
 
-          <article className="prose-content" dangerouslySetInnerHTML={{ __html: html }} />
-        </div>
-      </Container>
-    </Section>
+      <article
+        className="prose-content"
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+    </div>
   );
 }
