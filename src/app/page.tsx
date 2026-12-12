@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowIcon } from "@/components/ui/arrow-icon";
 
 import { SocialLinks } from "@/components/content/social-links";
 import { profile } from "@/content/site/profile";
@@ -53,7 +54,7 @@ export default function HomePage() {
                       aria-hidden="true"
                       className="text-[0.75rem] text-text-muted transition-transform duration-fast ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-text"
                     >
-                      ↗
+<ArrowIcon />
                     </span>
                   </Link>
                   <p className="text-[0.875rem] leading-[1.6] text-text-soft">

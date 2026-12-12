@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowIcon } from "@/components/ui/arrow-icon";
 
 import { ExperienceList } from "@/components/content/experience-list";
 import { SocialLinks } from "@/components/content/social-links";
@@ -47,7 +48,7 @@ export default function AboutPage() {
                     aria-hidden="true"
                     className="text-[0.75rem] text-text-muted transition-transform duration-fast ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-text"
                   >
-                    ↗
+<ArrowIcon />
                   </span>
                 </Link>
               </div>

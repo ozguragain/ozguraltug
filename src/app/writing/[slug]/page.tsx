@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowIcon } from "@/components/ui/arrow-icon";
 import { notFound } from "next/navigation";
 
 import { formatDate } from "@/lib/format";
@@ -44,9 +45,10 @@ export default async function PostPage({ params }: PageProps) {
       <header className="space-y-3">
         <Link
           href="/writing"
-          className="inline-flex min-h-8 items-center text-[0.8125rem] text-text-muted transition-colors duration-fast ease-out hover:text-text hover:underline"
+          className="inline-flex min-h-8 items-center gap-1.5 text-[0.8125rem] text-text-muted transition-colors duration-fast ease-out hover:text-text hover:underline"
         >
-          ← Writing
+          <ArrowIcon direction="left" />
+          Writing
         </Link>
 
         <h1 className="type-article">{frontmatter.title}</h1>
