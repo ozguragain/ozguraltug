@@ -12,19 +12,22 @@ export const profile = {
   },
   links: [
     {
+      id: "github",
       label: "GitHub",
       href: "https://github.com/ozguragain",
       external: true
     },
     {
+      id: "linkedin",
       label: "LinkedIn",
       href: "https://www.linkedin.com/in/raltug",
       external: true
     },
     {
+      id: "email",
       label: "Email",
       href: "mailto:reach@ozguraltug.dev",
-      external: true
+      external: false
     }
-  ]
+  ] as const
 };

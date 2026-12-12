@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ExperienceList } from "@/components/content/experience-list";
+import { SocialLinks } from "@/components/content/social-links";
 import { experienceItems } from "@/content/site/experience";
 import { profile } from "@/content/site/profile";
 import { projectItems } from "@/content/site/projects";
@@ -20,20 +21,7 @@ export default function AboutPage() {
           <p>{profile.summary}</p>
           <p>{profile.detail}</p>
         </div>
-        <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1">
-          {profile.links.map((item) => (
-            <li key={item.label}>
-              <Link
-                href={item.href}
-                target={item.external ? "_blank" : undefined}
-                rel={item.external ? "noopener noreferrer" : undefined}
-                className="inline-flex min-h-8 items-center text-[0.8125rem] text-text-muted transition-colors duration-fast ease-out hover:text-text hover:underline"
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <SocialLinks />
       </header>
 
       <section className="space-y-4">

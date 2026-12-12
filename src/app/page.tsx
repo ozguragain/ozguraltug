@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { SocialLinks } from "@/components/content/social-links";
 import { profile } from "@/content/site/profile";
 import { projectItems } from "@/content/site/projects";
 
@@ -20,32 +21,19 @@ const workItems: WorkItem[] = [];
 export default function HomePage() {
   return (
     <div className="flex flex-1 flex-col">
-      <section className="flex min-h-[calc(100svh-8.5rem)] items-center justify-center px-[var(--space-shell)] py-12">
+      <section className="flex flex-1 items-center justify-center px-[var(--space-shell)] py-12">
         <div className="w-full max-w-[34rem] space-y-10">
           <div className="space-y-3">
             <h1 className="text-[0.875rem] font-medium text-text">
               {profile.name}
             </h1>
             <div className="space-y-1.5 text-[0.875rem] leading-[1.6] text-text-soft">
-              <p>{profile.role} in Istanbul.</p>
+              <p>{profile.role} @ Istanbul.</p>
               <p>
-                Building software across web, systems, and developer tooling.
+                Building software across web, systems, and automations.
               </p>
             </div>
-            <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1">
-              {profile.links.map((item) => (
-                <li key={item.label}>
-                  <Link
-                    href={item.href}
-                    target={item.external ? "_blank" : undefined}
-                    rel={item.external ? "noreferrer noopener" : undefined}
-                    className="inline-flex min-h-8 items-center text-[0.8125rem] text-text-muted transition-colors duration-fast ease-out hover:text-text hover:underline"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <SocialLinks />
           </div>
 
           <div id="projects" className="space-y-4">
