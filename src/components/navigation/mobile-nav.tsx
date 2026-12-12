@@ -16,7 +16,7 @@ export function MobileNav({ items }: MobileNavProps) {
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  // Body scroll lock + focus first link (rAF ensures panel is painted)
+  // Lock body scroll and focus the first link once the panel has painted
   useEffect(() => {
     if (open) {
       const prev = document.body.style.overflow;
@@ -32,7 +32,7 @@ export function MobileNav({ items }: MobileNavProps) {
     document.body.style.overflow = "";
   }, [open]);
 
-  // Restore focus to trigger on close (skip initial mount)
+  // Return focus to the trigger on close (not on initial mount)
   const prevOpenRef = useRef(false);
   useEffect(() => {
     if (prevOpenRef.current && !open) triggerRef.current?.focus();
@@ -48,7 +48,7 @@ export function MobileNav({ items }: MobileNavProps) {
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [open]);
 
-  // Focus trap — cycle Tab within panel (compositor-safe)
+  // Trap Tab inside the open panel
   useEffect(() => {
     if (!open) return;
     const panel = panelRef.current;
@@ -69,8 +69,8 @@ export function MobileNav({ items }: MobileNavProps) {
         first.focus();
       }
     };
-    panel.addEventListener("keydown", onKeyDown as unknown as EventListener);
-    return () => panel.removeEventListener("keydown", onKeyDown as unknown as EventListener);
+    panel.addEventListener("keydown", onKeyDown);
+    return () => panel.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
   return (
@@ -81,12 +81,12 @@ export function MobileNav({ items }: MobileNavProps) {
         aria-expanded={open}
         aria-controls="mobile-navigation"
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex min-h-11 items-center rounded-md border border-border/50 px-3.5 text-[0.95rem] font-medium text-text-soft transition-[background-color,color,transform] duration-fast ease-out hover:bg-bg-muted hover:text-text active:scale-[0.97] active:bg-bg-muted/80 active:duration-instant"
+        className="inline-flex min-h-11 items-center relative z-40 rounded-md border border-border/40 px-3.5 text-base font-medium text-text-soft transition-[background-color,color,transform] duration-fast ease-out hover:bg-bg-muted hover:text-text active:scale-[0.97] active:duration-instant"
       >
         Menu
       </button>
 
-      {/* Backdrop — flat, no blur (compositor-only) */}
+      {/* Backdrop */}
       <button
         type="button"
         aria-hidden={!open}
@@ -96,8 +96,8 @@ export function MobileNav({ items }: MobileNavProps) {
         className={cn(
           "fixed inset-0 z-30 bg-bg/60 transition-opacity ease-out",
           open
-            ? "opacity-100 duration-[200ms]"
-            : "pointer-events-none opacity-0 duration-[140ms]",
+            ? "opacity-100 duration-base"
+            : "pointer-events-none opacity-0 duration-fast",
         )}
       />
 
@@ -110,16 +110,13 @@ export function MobileNav({ items }: MobileNavProps) {
         {...(!open ? ({ inert: true } as unknown as React.HTMLAttributes<HTMLDivElement>) : {})}
         aria-hidden={!open}
         className={cn(
-          "fixed inset-x-0 top-[var(--header-height)] z-40 grid px-4 transition-[transform,opacity] sm:px-6",
+          "absolute inset-x-0 top-full z-40 grid px-shell transition-[transform,opacity]",
           open
-            ? "translate-y-0 opacity-100 duration-[200ms] ease-out-strong"
-            : "pointer-events-none -translate-y-2 opacity-0 duration-[140ms] ease-out",
+            ? "translate-y-0 opacity-100 duration-base ease-out-strong"
+            : "pointer-events-none -translate-y-2 opacity-0 duration-fast ease-out",
         )}
       >
-        <div
-          className="overflow-hidden rounded-lg border border-border/50 bg-bg-elevated p-3 shadow-[0_16px_40px_-16px_hsl(0_0%_0%_/_0.45)]"
-          data-open={open ? "true" : "false"}
-        >
+        <div className="overflow-hidden rounded-lg border border-border/40 bg-bg-elevated p-3 shadow-[0_16px_40px_-16px_hsl(0_0%_0%_/_0.45)]">
           <div className="mobile-nav-stagger" data-open={open ? "true" : "false"}>
             <SiteNav
               items={items}

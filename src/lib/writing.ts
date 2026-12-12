@@ -38,7 +38,7 @@ function toTimestamp(dateString: string): number {
 }
 
 function frontmatterOf(source: string): PostFrontmatter {
-  return parseFrontmatter(readFrontmatter(source)) as unknown as PostFrontmatter;
+  return parseFrontmatter(readFrontmatter(source)) as PostFrontmatter;
 }
 
 function parsePost(slug: string): PostWithContent | null {

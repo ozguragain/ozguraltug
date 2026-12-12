@@ -3,7 +3,6 @@ import { unified } from "unified";
 import rehypeParse from "rehype-parse";
 import rehypePrettyCode from "rehype-pretty-code";
 import { toHtml } from "hast-util-to-html";
-import { visit } from "unist-util-visit";
 
 const prettyCodeOptions = {
   theme: {
@@ -13,26 +12,23 @@ const prettyCodeOptions = {
   keepBackground: false,
 } as const;
 
-type HastElement = {
-  tagName: string;
+type HastNode = {
+  type: string;
+  tagName?: string;
   properties?: Record<string, unknown>;
-  children?: HastElement[];
+  children?: HastNode[];
 };
 
-/**
- * Marks http(s) links to open in a new tab. Rendering is plain HTML now, so
- * the attributes are set on the tree while it is already in hand.
- */
+/** Opens http(s) links in a new tab. */
 function externalLinks() {
-  return (tree: unknown) => {
-    visit(tree as never, "element", (node: unknown) => {
-      const el = node as HastElement;
-      if (el.tagName !== "a") return;
-      const href = el.properties?.href;
-      if (typeof href !== "string" || !/^https?:\/\//.test(href)) return;
-      el.properties = { ...el.properties, target: "_blank", rel: "noopener noreferrer" };
-    });
+  const mark = (node: HastNode) => {
+    const href = node.properties?.href;
+    if (node.tagName === "a" && typeof href === "string" && /^https?:\/\//.test(href)) {
+      node.properties = { ...node.properties, target: "_blank", rel: "noopener noreferrer" };
+    }
+    node.children?.forEach(mark);
   };
+  return (tree: HastNode) => mark(tree);
 }
 
 const processor = unified()
@@ -40,10 +36,7 @@ const processor = unified()
   .use(rehypePrettyCode, prettyCodeOptions)
   .use(externalLinks);
 
-/**
- * Compile markdown into the HTML the post page renders. mdp does the markdown
- * work; rehype-pretty-code colours the code blocks it emits.
- */
+/** Markdown to HTML via mdp, with highlighted code blocks and external links. */
 export async function renderPost(markdown: string): Promise<string> {
   const html = compileHtml(markdown);
   const tree = await processor.run(processor.parse(html) as never);

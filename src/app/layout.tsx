@@ -1,16 +1,16 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { DM_Mono, Gabarito } from "next/font/google";
+import { DM_Mono, Inter } from "next/font/google";
 
 import { SiteShell } from "@/components/layout/site-shell";
 import { themeScript } from "@/lib/theme";
 
 import "./globals.css";
 
-const gabarito = Gabarito({
+const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  variable: "--font-sans",
+  variable: "--font-inter",
   display: "swap"
 });
 
@@ -27,7 +27,14 @@ export const metadata: Metadata = {
     template: "%s | Oz"
   },
   description:
-    "A dark, terminal-inspired personal website for projects, writing, and a future markdown studio."
+    "Ozgur Altug, computer science student. Projects, writing and a resume on software, systems and developer tooling."
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0c0c0e" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" }
+  ]
 };
 
 export default function RootLayout({
@@ -36,8 +43,13 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
-      <body className={`${gabarito.variable} ${dmMono.variable}`}>
+    <html
+      lang="en"
+      data-theme="dark"
+      className={`${inter.variable} ${dmMono.variable}`}
+      suppressHydrationWarning
+    >
+      <body>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <SiteShell>{children}</SiteShell>
       </body>

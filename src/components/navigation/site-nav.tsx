@@ -43,10 +43,10 @@ export function SiteNav({
                 aria-current={isActive ? "page" : undefined}
                 data-active={isActive ? "true" : undefined}
                 className={cn(
-                  "inline-flex min-h-11 items-center text-[0.95rem] font-[450] underline-offset-[2px] transition-colors duration-fast ease-out active:scale-[0.96] active:duration-instant focus-visible:outline-none",
+                  "inline-flex min-h-11 items-center text-base font-medium underline-offset-[3px] transition-colors duration-fast ease-out active:scale-[0.96] active:duration-instant",
                   isActive
-                    ? "text-text underline decoration-text/60"
-                    : "text-text-soft hover:text-text hover:underline hover:decoration-text/60",
+                    ? "text-text underline"
+                    : "text-text-soft hover:text-text hover:underline",
                 )}
               >
                 {item.label}

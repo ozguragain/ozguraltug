@@ -12,7 +12,7 @@
   "dependencies": {
     "@ozguragain/mdp": "^0.1.0",
     "hast-util-to-html": "^9.0.5",
-    "next": "^16.4.3",
+    "next": "^16.5.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "rehype-parse": "^9.0.1",
@@ -27,7 +27,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "eslint": "^9.0.0",
-    "eslint-config-next": "^16.4.3",
+    "eslint-config-next": "^16.5.1",
     "postcss": "^8.4.49",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.7.0"

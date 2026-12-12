@@ -16,47 +16,26 @@ export default function WritingPage() {
     <Section inset="lg">
       <Container size="prose">
         <div className="space-y-8">
-            <div className="space-y-2">
-              <h1 className="type-display">Writing</h1>
-              <p className=" text-[0.92rem] text-text-muted sm:text-[0.96rem]">
-                Technical notes on software engineering and beyond.
-              </p>
-            </div>
-
-            <div className="border-t border-border/10 pt-6">
-              {posts.length === 0 ? (
-                <div className="space-y-2 py-8">
-                  <p className=" text-[0.88rem] text-text-muted">no posts found</p>
-                  <p className=" text-[0.82rem] text-text-muted/60">check back later</p>
-                </div>
-              ) : (
-                <>
-                  <div className="border-b border-border/10 pb-3">
-                    <div className="flex items-baseline justify-between gap-4">
-                      <span className=" text-[0.72rem] uppercase tracking-wider text-text-muted/60">
-                        title
-                      </span>
-                      <span className="shrink-0 text-[0.72rem] uppercase tracking-wider text-text-muted/60">
-                        date
-                      </span>
-                    </div>
-                  </div>
-                  <div className="py-2">
-                    {posts.map((post) => (
-                      <div key={post.slug}>
-                        <PostCard post={post} />
-                      </div>
-                    ))}
-                  </div>
-                  <div className="border-t border-border/10 pt-4">
-                    <p className=" text-[0.78rem] text-text-muted">
-                      {posts.length} {posts.length === 1 ? "post" : "posts"}
-                    </p>
-                  </div>
-                </>
-              )}
-            </div>
+          <div className="space-y-2">
+            <h1 className="type-display">Writing</h1>
+            <p className="text-base text-text-muted">
+              Technical notes on software engineering and beyond.
+            </p>
           </div>
+
+          {posts.length === 0 ? (
+            <div className="space-y-1">
+              <p className="text-base text-text-soft">No posts yet.</p>
+              <p className="text-sm text-text-muted">New writing will show up here.</p>
+            </div>
+          ) : (
+            <div>
+              {posts.map((post) => (
+                <PostCard key={post.slug} post={post} />
+              ))}
+            </div>
+          )}
+        </div>
       </Container>
     </Section>
   );

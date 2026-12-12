@@ -18,7 +18,7 @@ function HomeLink({ active }: { active: boolean }) {
       aria-current={active ? "page" : undefined}
       data-active={active ? "true" : undefined}
       className={cn(
-        "inline-flex min-h-11 items-center text-[0.95rem] font-[450] tracking-[-0.01em] transition-[color,transform] duration-[140ms] ease-out will-change-transform active:scale-[0.96] active:duration-100 focus-visible:outline-none",
+        "inline-flex min-h-11 items-center text-base font-medium transition-[color,transform] duration-fast ease-out active:scale-[0.96] active:duration-instant",
         active ? "text-text" : "text-text-soft hover:text-text",
       )}
     >
@@ -32,7 +32,7 @@ export function SiteHeader() {
   const homeActive = pathname === "/";
 
   return (
-    <header className="site-header w-full py-2.5 sm:py-3">
+    <header className="site-header relative z-40 w-full py-2.5 sm:py-3">
       <Container size="prose">
         <div className="hidden items-center justify-between gap-8 md:flex">
           <HomeLink active={homeActive} />
